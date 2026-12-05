@@ -17,7 +17,7 @@ func TestFetchRequestsTodayInHelsinki(t *testing.T) {
 		if query.Get("startDate") != "21-10-2026" {
 			t.Errorf("start date = %q, want 21-10-2026", query.Get("startDate"))
 		}
-		if query.Get("Location") != "Helsinki" || query.Get("Specialfield") != "Ammunta" {
+		if query.Has("Location") || query.Get("Specialfield") != "Ammunta" {
 			t.Errorf("unexpected feed filters: %v", query)
 		}
 		_, _ = io.WriteString(w, feed)

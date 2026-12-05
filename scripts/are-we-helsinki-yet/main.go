@@ -1,4 +1,6 @@
-// Are we Helsinki yet? Checks whether the RSS API respects its Helsinki location filter.
+// Are we Helsinki yet? Checks whether the RSS API respects its Helsinki location filter
+// when it is combined with the client's Specialfield filter. The API used to OR the
+// two together, so the client stopped sending Location and filters cities itself.
 // Run from the repository root:
 //
 //	go run ./scripts/are-we-helsinki-yet
@@ -22,7 +24,9 @@ import (
 func main() {
 	fmt.Println("Are we Helsinki yet?")
 
-	events, err := mpk.NewClient().Fetch(context.Background(), time.Now())
+	client := mpk.NewClient()
+	client.Endpoint += "?Location=Helsinki"
+	events, err := client.Fetch(context.Background(), time.Now())
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Could not check the feed:", err)
 		os.Exit(2)
