@@ -77,7 +77,10 @@ func buildURL(endpoint string, now time.Time) (string, error) {
 
 	query := feedURL.Query()
 	query.Set("startDate", now.In(helsinkiLocation).Format("02-01-2006"))
-	query.Set("Location", "Helsinki")
+	// The API ORs its filters together, so Location would add every Helsinki
+	// event rather than narrow the Ammunta ones. Its Location filter also
+	// misses venues such as "Santahamina" whose city is Helsinki. The monitor
+	// filters by city instead.
 	query.Set("Specialfield", "Ammunta")
 	feedURL.RawQuery = query.Encode()
 
